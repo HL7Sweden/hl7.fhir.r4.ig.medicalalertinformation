@@ -25,9 +25,9 @@ The profile holds the requirements that are common to all medical alert informat
 * category[subGroup] ^short = "Subgroup of medical alert information"
 // Extensions common to all medical alert information
 * extension contains
-    http://hl7.org/fhir/StructureDefinition/note|5.2.0 named comment 0..* and
-    http://hl7.org/fhir/StructureDefinition/flag-priority|5.2.0 named priority 0..1 and
-    http://hl7.org/fhir/StructureDefinition/flag-detail|5.2.0 named detail 0..*
+    http://hl7.org/fhir/StructureDefinition/note|5.4.1 named comment 0..* and
+    http://hl7.org/fhir/StructureDefinition/flag-priority|5.4.1 named priority 0..1 and
+    http://hl7.org/fhir/StructureDefinition/flag-detail|5.4.1 named detail 0..*
 * extension[comment] ^short = "Comment on the medical alert information"
 * extension[priority] ^short = "Priority of the medical alert information"
 * extension[detail] ^short = "Reference to supplementary information"
