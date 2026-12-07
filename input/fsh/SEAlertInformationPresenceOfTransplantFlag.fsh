@@ -1,18 +1,18 @@
 Alias: $SCT = http://snomed.info/sct
 Alias: $ICD = http://hl7.org/fhir/sid/icd-10
 
-Profile: SEAlertInformation-3-PresenceOfTransplantFlag
+Profile: SEAlertInformationPresenceOfTransplantFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 3 Presence of Transplant Flag"
+Title: "SE AlertInformation Presence of Transplant Flag"
 Description: "That the patient has, or does not have, a transplant, i.e. surgically transferred living tissue. This is documented using the observation class in the reference model. Information about a transplant is to be highlighted if there is a documented transplantation or presence of transplant in the patient, and no later documented negation of the presence of the transplant. The transplants that need to be highlighted are listed in the [value set for presence of transplant](ValueSet-1.2.752.116.3.1.16.1.4.html).
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-3-PresenceOfTransplantFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationPresenceOfTransplantFlag-mappings.html)"
 * code from SEAlertInformationPresenceOfTransplantVS (required)
 * insert AlertInformationCategory(A, A3)
 
-Instance: SEAlertInformation-3-PresenceOfTransplantFlagExample
-InstanceOf: SEAlertInformation-3-PresenceOfTransplantFlag
-Title: "Example 3: Presence of transplant"
+Instance: SEAlertInformationPresenceOfTransplantFlagExample
+InstanceOf: SEAlertInformationPresenceOfTransplantFlag
+Title: "Example: Presence of transplant"
 Description: "Minimal example of medical alert information about presence of a transplant."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#A
@@ -69,12 +69,13 @@ Description: "SNOMED CT codes for medical alert information about presence of tr
 * include $SCT#737297006 "transplanterad lever föreligger"
 * include $SCT#739024006 "transplanterat hjarta foreligger"
 
-Mapping:  SEAlertInformation-3-PresenceOfTransplantFlagToUMI
-Source:   SEAlertInformation-3-PresenceOfTransplantFlag
+Mapping:  SEAlertInformationPresenceOfTransplantFlagToUMI
+Source:   SEAlertInformationPresenceOfTransplantFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Förekomst av transplantat(Observation).värde" "A code from the value set Uppmärksamhetsinformation Förekomst av transplantat (1.2.752.116.3.1.16.1.4). The class Transplantation is not mapped, since documentation of a transplantation implies presence of transplant. Kroppsstruktur is not handled."
 * status -> "Förekomst av transplantat(Observation).status, negation" "Flag.status is set as follows: observed presence (observerad förekomst) and negation = false → active; observed presence and negation = true → inactive. entered-in-error is not used."
 * period -> "Förekomst av transplantat(Observation).tid"

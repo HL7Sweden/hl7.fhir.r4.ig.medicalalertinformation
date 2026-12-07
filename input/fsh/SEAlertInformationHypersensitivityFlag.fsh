@@ -6,12 +6,12 @@ Alias: $NSL = urn:oid:1.2.752.129.5.1.45
 Alias: $NPL = urn:oid:1.2.752.129.2.1.5.1
 Alias: $AllergyVerification = http://terminology.hl7.org/CodeSystem/allergyintolerance-verification
 
-Profile: SEAlertInformation-7-HypersensitivityFlag
+Profile: SEAlertInformationHypersensitivityFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 7 Hypersensitivity Flag"
-Description: "A state of increased sensitivity on contact with factors in the environment that are normally tolerated by most people. That the patient has, or does not have, a hypersensitivity is documented using the observation class in the reference model. Medical medical alert information about hypersensitivity is considered current if there is a documented presence of the hypersensitivity in the patient, and no later record stating that the patient no longer has it. The substances that are, or are suspected to be, linked to a hypersensitivity are given in the classes chemical, active substance, excipient and medicinal product.
+Title: "SE AlertInformation Hypersensitivity Flag"
+Description: "A state of increased sensitivity on contact with factors in the environment that are normally tolerated by most people. That the patient has, or does not have, a hypersensitivity is documented using the observation class in the reference model. Medical alert information about hypersensitivity is considered current if there is a documented presence of the hypersensitivity in the patient, and no later record stating that the patient no longer has it. The substances that are, or are suspected to be, linked to a hypersensitivity are given in the classes chemical, active substance, excipient and medicinal product.
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-7-HypersensitivityFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationHypersensitivityFlag-mappings.html)"
 * code from SEAlertInformationHypersensitivityVS (required)
 // Hypersensitivity has several subgroups, so the subgroup is bound to a value set instead of being fixed
 * category[mainGroup] = SEAlertInformationCategoryCS#C
@@ -23,9 +23,9 @@ Description: "A state of increased sensitivity on contact with factors in the en
 * extension[verificationStatus] ^short = "Degree of certainty (visshetsgrad)"
 * extension[verificationStatus] ^comment = "If the degree of certainty is not given, the hypersensitivity is to be interpreted as confirmed."
 
-Instance: SEAlertInformation-7-HypersensitivityFlagExample
-InstanceOf: SEAlertInformation-7-HypersensitivityFlag
-Title: "Example 7: Hypersensitivity"
+Instance: SEAlertInformationHypersensitivityFlagExample
+InstanceOf: SEAlertInformationHypersensitivityFlag
+Title: "Example: Hypersensitivity"
 Description: "Minimal example of medical alert information about a chemical hypersensitivity."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#C
@@ -62,12 +62,13 @@ Description: "SNOMED CT codes for chemicals, for medical alert information about
 * include $SCT#111088007 "latex"
 * include $SCT#281000220103 "taurolidin"
 
-Mapping:  SEAlertInformation-7-HypersensitivityFlagToUMI
-Source:   SEAlertInformation-7-HypersensitivityFlag
+Mapping:  SEAlertInformationHypersensitivityFlagToUMI
+Source:   SEAlertInformationHypersensitivityFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Aktiv substans.typ, Hjälpämne läkemedel.typ, Kemikalie.typ, Läkemedelsprodukt.produkt-id" "Överkänslighetstillstånd.värde is not handled in the profile. Verifieringsmetod is not handled in the profile."
 * status -> "Överkänslighetstillstånd(Observation).status, negation" "Flag.status is set as follows: observed presence (observerad förekomst) and negation = false → active; observed presence and negation = true → inactive. entered-in-error is not used."
 * period -> "Överkänslighetstillstånd(Observation).tid"

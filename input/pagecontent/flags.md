@@ -9,7 +9,7 @@ This page describes how the information specification for medical alert informat
 
 ### Overview of the profiles
 
-All profiles are derived from the base profile [SE AlertInformation Flag](StructureDefinition-SEAlertInformationFlag.html), which holds the requirements that are common to all medical alert information. Each of the profiles 1–10 corresponds to one subgroup of medical alert information and adds the requirements that are specific to that subgroup: the value set for `Flag.code`, the main group and subgroup in `Flag.category` and, for some subgroups, extensions. The patient is given with the Swedish base profile [SE Base Patient](https://hl7.se/fhir/ig/base/StructureDefinition-SEBasePatient.html). Select a profile in the diagram to open it.
+All profiles are derived from the base profile [SE AlertInformation Flag](StructureDefinition-SEAlertInformationFlag.html), which holds the requirements that are common to all medical alert information. Each of the other profiles corresponds to one subgroup of medical alert information and adds the requirements that are specific to that subgroup: the value set for `Flag.code`, the main group and subgroup in `Flag.category` and, for some subgroups, extensions. The patient is given with the Swedish base profile [SE Base Patient](https://hl7.se/fhir/ig/base/StructureDefinition-SEBasePatient.html). Select a profile in the diagram to open it.
 
 <div style="margin: 1em 0 2em 0;">
 {% include profile-overview.svg %}
@@ -41,9 +41,9 @@ The following applies to all subgroups and is defined in the base profile [SE Al
 
 ### Medical conditions and treatments
 
-#### 1 Other medical condition
+#### Other medical condition
 
-Profile: [SE AlertInformation 1 Other Medical Condition Flag](StructureDefinition-SEAlertInformation-1-OtherMedicalConditionFlag.html)
+Profile: [SE AlertInformation Other Medical Condition Flag](StructureDefinition-SEAlertInformationOtherMedicalConditionFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -56,9 +56,9 @@ Profile: [SE AlertInformation 1 Other Medical Condition Flag](StructureDefinitio
 
 Supplementary information: Condition.
 
-#### 2 Treatment
+#### Treatment
 
-Profile: [SE AlertInformation 2 Treatment Flag](StructureDefinition-SEAlertInformation-2-TreatmentFlag.html)
+Profile: [SE AlertInformation Treatment Flag](StructureDefinition-SEAlertInformationTreatmentFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -71,9 +71,9 @@ Profile: [SE AlertInformation 2 Treatment Flag](StructureDefinition-SEAlertInfor
 
 Supplementary information: Procedure.
 
-#### 3 Presence of transplant
+#### Presence of transplant
 
-Profile: [SE AlertInformation 3 Presence of Transplant Flag](StructureDefinition-SEAlertInformation-3-PresenceOfTransplantFlag.html)
+Profile: [SE AlertInformation Presence of Transplant Flag](StructureDefinition-SEAlertInformationPresenceOfTransplantFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -88,9 +88,9 @@ Profile: [SE AlertInformation 3 Presence of Transplant Flag](StructureDefinition
 
 Supplementary information: Condition.
 
-#### 4 Presence of implant
+#### Presence of implant
 
-Profile: [SE AlertInformation 4 Presence of Implant Flag](StructureDefinition-SEAlertInformation-4-PresenceOfImplantFlag.html)
+Profile: [SE AlertInformation Presence of Implant Flag](StructureDefinition-SEAlertInformationPresenceOfImplantFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -107,14 +107,14 @@ Supplementary information: Condition; Procedure for the implantation; Observatio
 
 ### Infection
 
-#### 5 Presence of infectious agent
+#### Presence of infectious agent
 
-Profile: [SE AlertInformation 5 Presence of Infectious Agent Flag](StructureDefinition-SEAlertInformation-5-PresenceOfInfectiousAgentFlag.html)
+Profile: [SE AlertInformation Presence of Infectious Agent Flag](StructureDefinition-SEAlertInformationPresenceOfInfectiousAgentFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
 <tbody>
-<tr><td>Förekomst av smittämne.värde</td><td><code>code</code></td><td>A code from the value set <a href="ValueSet-1.2.752.116.3.1.16.1.5.html">Alert Information – Presence of Infectious Agent</a> (1.2.752.116.3.1.16.1.5), for example MRSA. The corresponding combinations of ICD-10-SE codes are given in the concept map <a href="ConceptMap-SEAlertInformationInfectiousAgentSnomedToICD10SE.html">Presence of Infectious Agent SNOMED CT to ICD-10-SE</a>.</td></tr>
+<tr><td>Förekomst av smittämne.värde</td><td><code>code</code></td><td>A code from the value set <a href="ValueSet-1.2.752.116.3.1.16.1.5.html">Alert Information – Presence of Infectious Agent</a> (1.2.752.116.3.1.16.1.5), for example MRSA. The combinations of ICD-10-SE codes for presence of infectious agent in the code list (1.2.752.116.3.1.16.1.5.1) are not part of this guide yet.</td></tr>
 <tr><td>Förekomst av smittämne.status [observerad förekomst], negation [sant/falskt]</td><td><code>status</code></td><td>observerad förekomst and negation = falskt → <code>active</code><br/>observerad förekomst and negation = sant → <code>inactive</code></td></tr>
 <tr><td>Förekomst av smittämne.tid (TS/IVL)</td><td><code>period.start</code>, <code>period.end</code></td><td></td></tr>
 </tbody>
@@ -122,9 +122,9 @@ Profile: [SE AlertInformation 5 Presence of Infectious Agent Flag](StructureDefi
 
 Supplementary information: Condition.
 
-#### 6 Presence of infectious disease
+#### Presence of infectious disease
 
-Profile: [SE AlertInformation 6 Presence of Infectious Disease Flag](StructureDefinition-SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag.html)
+Profile: [SE AlertInformation Presence of Infectious Disease Flag](StructureDefinition-SEAlertInformationPresenceOfInfectiousDiseaseFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -139,9 +139,9 @@ Supplementary information: Condition.
 
 ### Hypersensitivity
 
-#### 7 Hypersensitivity
+#### Hypersensitivity
 
-Profile: [SE AlertInformation 7 Hypersensitivity Flag](StructureDefinition-SEAlertInformation-7-HypersensitivityFlag.html)
+Profile: [SE AlertInformation Hypersensitivity Flag](StructureDefinition-SEAlertInformationHypersensitivityFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -160,9 +160,9 @@ Supplementary information: AllergyIntolerance.
 
 ### Special care routine
 
-#### 8 Information that can lead to special care routine
+#### Information that can lead to special care routine
 
-Profile: [SE AlertInformation 8 Information Special Care Routine Flag](StructureDefinition-SEAlertInformation-8-InformationSpecialCareRoutineFlag.html)
+Profile: [SE AlertInformation Information Special Care Routine Flag](StructureDefinition-SEAlertInformationInformationSpecialCareRoutineFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
@@ -175,16 +175,16 @@ Profile: [SE AlertInformation 8 Information Special Care Routine Flag](Structure
 
 Supplementary information: for example Observation or Consent.
 
-#### 9 Decision that can lead to special care routine
+#### Decision that can lead to special care routine
 
-Profile: [SE AlertInformation 9 Decision Special Care Routine Flag](StructureDefinition-SEAlertInformation-9-DecisionSpecialCareRoutineFlag.html)
+Profile: [SE AlertInformation Decision Special Care Routine Flag](StructureDefinition-SEAlertInformationDecisionSpecialCareRoutineFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>
 <tbody>
 <tr><td>Beslut som kan leda till särskild vårdrutin.kod</td><td><code>code</code></td><td>A code from the value set <a href="ValueSet-103491000052103.html">Decision Special Care Routine Snomed CT</a> (103491000052103).</td></tr>
 <tr><td>Beslut som kan leda till särskild vårdrutin.beskrivning</td><td><code>extension[descriptionOfDecision]</code></td><td>Description of the decision.</td></tr>
-<tr><td>Beslut som kan leda till särskild vårdrutin.bifall [sant/falskt]</td><td><code>status</code></td><td>bifall (approval) = sant → <code>active</code><br/>bifall = falskt → <code>inactive</code></td></tr>
+<tr><td>Beslut som kan leda till särskild vårdrutin.bifall [sant/falskt]</td><td><code>status</code></td><td>bifall (approval) = sant → <code>active</code><br/>bifall = falskt → <code>inactive</code><br/>The codes in the value set express the decision itself, for example <i>läkarbeslut finns om att inte utföra hjärt-lungräddning</i>. This therefore applies to all types of decision, including decisions about cardiopulmonary resuscitation and life-sustaining treatment.</td></tr>
 <tr><td>Beslut som kan leda till särskild vårdrutin.tidpunkt (TS)</td><td><code>period.start</code>, <code>period.end</code></td><td></td></tr>
 </tbody>
 </table>
@@ -193,9 +193,9 @@ Supplementary information: for example Observation or Consent.
 
 ### Uncategorized medical alert information
 
-#### 10 Uncategorized medical alert information
+#### Uncategorized medical alert information
 
-Profile: [SE AlertInformation 10 Uncategorized Flag](StructureDefinition-SEAlertInformation-10-UncategorizedFlag.html)
+Profile: [SE AlertInformation Uncategorized Flag](StructureDefinition-SEAlertInformationUncategorizedFlag.html)
 
 <table class="grid umi">
 <thead><tr><th>UMI</th><th>FHIR</th><th>Comment</th></tr></thead>

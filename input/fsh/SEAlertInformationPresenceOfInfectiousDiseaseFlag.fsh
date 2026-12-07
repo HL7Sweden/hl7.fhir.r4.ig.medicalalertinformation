@@ -1,18 +1,18 @@
 Alias: $SCT = http://snomed.info/sct
 Alias: $ICD = http://hl7.org/fhir/sid/icd-10
 
-Profile: SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag
+Profile: SEAlertInformationPresenceOfInfectiousDiseaseFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 6 Presence of Infectious Disease Flag"
-Description: "That the patient has, or does not have, an infectious disease. This is documented using the observation class in the reference model. Medical medical alert information about an infectious disease is considered current if there is a documented presence of the infectious disease in the patient, and no later record stating that the patient no longer has it. The infectious diseases that need to be highlighted are listed in the [value set for presence of infectious disease](ValueSet-1.2.752.116.3.1.16.1.6.html).
+Title: "SE AlertInformation Presence of Infectious Disease Flag"
+Description: "That the patient has, or does not have, an infectious disease. This is documented using the observation class in the reference model. Medical alert information about an infectious disease is considered current if there is a documented presence of the infectious disease in the patient, and no later record stating that the patient no longer has it. The infectious diseases that need to be highlighted are listed in the [value set for presence of infectious disease](ValueSet-1.2.752.116.3.1.16.1.6.html).
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationPresenceOfInfectiousDiseaseFlag-mappings.html)"
 * code from SEAlertInformationPresenceOfInfectiousDiseaseVS (required)
 * insert AlertInformationCategory(B, B2)
 
-Instance: SEAlertInformation-6-PresenceOfInfectiousDiseaseFlagExample
-InstanceOf: SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag
-Title: "Example 6: Presence of infectious disease"
+Instance: SEAlertInformationPresenceOfInfectiousDiseaseFlagExample
+InstanceOf: SEAlertInformationPresenceOfInfectiousDiseaseFlag
+Title: "Example: Presence of infectious disease"
 Description: "Minimal example of medical alert information about presence of an infectious disease."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#B
@@ -41,12 +41,13 @@ Description: "Codes for medical alert information about presence of infectious d
 * ^experimental = false
 * include codes from valueset SEAlertInformationPresenceOfInfectiousDiseaseSnomedVS
 
-Mapping:  SEAlertInformation-6-PresenceOfInfectiousDiseaseFlagToUMI
-Source:   SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag
+Mapping:  SEAlertInformationPresenceOfInfectiousDiseaseFlagToUMI
+Source:   SEAlertInformationPresenceOfInfectiousDiseaseFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Förekomst av smittsam sjukdom(Observation).värde" "A code from the value set Uppmärksamhetsinformation Förekomst av smittsam sjukdom (1.2.752.116.3.1.16.1.6), for example blodsmitta hos gravid."
 * status -> "Förekomst av smittsam sjukdom(Observation).status, negation" "Flag.status is set as follows: observed presence (observerad förekomst) and negation = false → active; observed presence and negation = true → inactive. entered-in-error is not used."
 * period -> "Förekomst av smittsam sjukdom(Observation).tid"

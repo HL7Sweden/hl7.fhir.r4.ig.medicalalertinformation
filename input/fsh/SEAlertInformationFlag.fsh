@@ -6,9 +6,7 @@ Parent: Flag
 Title: "SE AlertInformation Flag"
 Description: "Swedish base profile of the Flag resource for medical alert information, based on the Swedish eHealth Agency's (E-hälsomyndigheten) information specification for medical alert information ([Uppmärksamhetsinformation - E-hälsomyndigheten](https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/)).
 
-The profile holds the requirements that are common to all medical alert information: the patient, the main group and subgroup of medical alert information, a comment, the priority and references to supplementary information. The profiles SE AlertInformation 1–10, one for each subgroup of medical alert information, are derived from this profile and add the requirements that are specific to their subgroup.
-
-[Mapping to UMI](StructureDefinition-SEAlertInformationFlag-mappings.html)"
+The profile holds the requirements that are common to all medical alert information: the patient, the main group and subgroup of medical alert information, a comment, the priority and references to supplementary information. The profiles for the subgroups of medical alert information, one for each subgroup, are derived from this profile and add the requirements that are specific to their subgroup."
 * code 1..1
 * code.text ^comment = "The value the user has selected in the system, for example the term in column A of the code list for medical alert information, can be given in code.text."
 * status ^comment = "entered-in-error is not used for medical alert information. How active and inactive are set is described for each subgroup in its profile."
@@ -127,16 +125,12 @@ Description: "The subgroups of medical alert information. Used in Flag.category,
 * SEAlertInformationCategoryCS#D2 "Decision that can lead to special care routine"
 * SEAlertInformationCategoryCS#E1 "Historically recorded medical alert information"
 
-Mapping:  SEAlertInformationFlagToUMI
-Source:   SEAlertInformationFlag
-Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
-Id:       UMI
-Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings in this profile are common to all medical alert information; the profiles for the subgroups add the mappings that are specific to the subgroup."
+// UMI mappings common to all medical alert information. Inserted in the UMI mapping of each profile for a subgroup
+// (a mapping with the same id in this base profile would collide with the mappings in the derived profiles).
+RuleSet: UMICommonMapping
 * subject -> "Patient"
 * category[mainGroup] -> "Typ av uppmärksamhetsinformation, huvudgrupp"
 * category[subGroup] -> "Typ av uppmärksamhetsinformation, undergrupp"
-* status -> "negation (or the corresponding attribute of the subgroup). entered-in-error is not used."
 
 // Used by the derived profiles to set the main group and the subgroup of medical alert information.
 RuleSet: AlertInformationCategory(main, sub)

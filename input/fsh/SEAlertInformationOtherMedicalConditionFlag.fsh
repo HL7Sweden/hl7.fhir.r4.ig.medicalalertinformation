@@ -1,18 +1,18 @@
 Alias: $SCT = http://snomed.info/sct
 Alias: $ICD = http://hl7.org/fhir/sid/icd-10
 
-Profile: SEAlertInformation-1-OtherMedicalConditionFlag
+Profile: SEAlertInformationOtherMedicalConditionFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 1 Other Medical Condition Flag"
-Description: "A medical condition, other than hypersensitivity, presence of infectious disease, presence of infectious agent, presence of implant or presence of transplant, that the patient has or does not have. This is documented using the observation class in the reference model. Medical medical alert information about another medical condition is considered current if there is a documented occurrence of the condition in the patient, and no later record stating that the patient no longer has the condition. The medical conditions that need to be highlighted are listed in the [value set for other medical condition](ValueSet-1.2.752.116.3.1.16.1.1.html).
+Title: "SE AlertInformation Other Medical Condition Flag"
+Description: "A medical condition, other than hypersensitivity, presence of infectious disease, presence of infectious agent, presence of implant or presence of transplant, that the patient has or does not have. This is documented using the observation class in the reference model. Medical alert information about another medical condition is considered current if there is a documented occurrence of the condition in the patient, and no later record stating that the patient no longer has the condition. The medical conditions that need to be highlighted are listed in the [value set for other medical condition](ValueSet-1.2.752.116.3.1.16.1.1.html).
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-1-OtherMedicalConditionFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationOtherMedicalConditionFlag-mappings.html)"
 * code from SEAlertInformationOtherMedicalConditionVS (required)
 * insert AlertInformationCategory(A, A1)
 
 Instance: SEAlertInformationOtherMedicalConditionFlagExample
-InstanceOf: SEAlertInformation-1-OtherMedicalConditionFlag
-Title: "Example 1: Other medical condition"
+InstanceOf: SEAlertInformationOtherMedicalConditionFlag
+Title: "Example: Other medical condition"
 Description: "An example of the Swedish profile of the Flag resource."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#A
@@ -153,12 +153,13 @@ Description: "Codes for medical alert information about other medical condition 
 * include codes from valueset SEAlertInformationOtherMedicalConditionICDVS
 * include codes from valueset SEAlertInformationMedicalConditionSnomedVS
 
-Mapping:  SEAlertInformation-1-OtherMedicalConditionFlagToUMI
-Source:   SEAlertInformation-1-OtherMedicalConditionFlag
+Mapping:  SEAlertInformationOtherMedicalConditionFlagToUMI
+Source:   SEAlertInformationOtherMedicalConditionFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Annat medicinskt tillstånd(Observation).värde" "A code from the value set Uppmärksamhetsinformation Annat medicinskt tillstånd (1.2.752.116.3.1.16.1.1)."
 * status -> "Annat medicinskt tillstånd(Observation).status, negation" "Flag.status is set as follows: observed presence (observerad förekomst) and negation = false → active; observed presence and negation = true → inactive. entered-in-error is not used."
 * period -> "Annat medicinskt tillstånd(Observation).tid"

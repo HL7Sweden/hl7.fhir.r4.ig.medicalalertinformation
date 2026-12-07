@@ -1,18 +1,18 @@
 Alias: $SCT = http://snomed.info/sct
 Alias: $ICD = http://hl7.org/fhir/sid/icd-10
 
-Profile: SEAlertInformation-4-PresenceOfImplantFlag
+Profile: SEAlertInformationPresenceOfImplantFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 4 Presence of Implant Flag"
-Description: "That the patient has, or does not have, an implant, i.e. something that has been surgically inserted into the body for diagnostic, therapeutic or experimental purposes. This is documented using the observation class in the reference model. Medical medical alert information about presence of implant is considered current if there is a documented presence of the implant in the patient, and no later record stating that the patient no longer has the implant. The implants that need to be highlighted are listed in the [value set for presence of implant](ValueSet-1.2.752.116.3.1.16.1.3.html).
+Title: "SE AlertInformation Presence of Implant Flag"
+Description: "That the patient has, or does not have, an implant, i.e. something that has been surgically inserted into the body for diagnostic, therapeutic or experimental purposes. This is documented using the observation class in the reference model. Medical alert information about presence of implant is considered current if there is a documented presence of the implant in the patient, and no later record stating that the patient no longer has the implant. The implants that need to be highlighted are listed in the [value set for presence of implant](ValueSet-1.2.752.116.3.1.16.1.3.html).
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-4-PresenceOfImplantFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationPresenceOfImplantFlag-mappings.html)"
 * code from SEAlertInformationPresenceOfImplantVS (required)
 * insert AlertInformationCategory(A, A4)
 
-Instance: SEAlertInformation-4-PresenceOfImplantFlagExample
-InstanceOf: SEAlertInformation-4-PresenceOfImplantFlag
-Title: "Example 4: Presence of implant"
+Instance: SEAlertInformationPresenceOfImplantFlagExample
+InstanceOf: SEAlertInformationPresenceOfImplantFlag
+Title: "Example: Presence of implant"
 Description: "Minimal example of medical alert information about presence of an implant."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#A
@@ -65,12 +65,13 @@ Description: "SNOMED CT codes for medical alert information about presence of im
 * include $SCT#360066001 "vänsterkammarassist"
 * include $SCT#360125003 "pacemakerelektrod"
 
-Mapping:  SEAlertInformation-4-PresenceOfImplantFlagToUMI
-Source:   SEAlertInformation-4-PresenceOfImplantFlag
+Mapping:  SEAlertInformationPresenceOfImplantFlagToUMI
+Source:   SEAlertInformationPresenceOfImplantFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Förekomst av implantat(Observation).värde" "A code from the value set Uppmärksamhetsinformation Förekomst av implantat (1.2.752.116.3.1.16.1.3). The classes Implantation and Avlägsnande av implantat are not mapped: an implantation implies presence of implant and a removal negates it. Kroppsstruktur, Implantat, tillverkare, produktnamn and modellnummer are not handled."
 * status -> "Förekomst av implantat(Observation).status, negation" "Flag.status is set as follows: observed presence (observerad förekomst) and negation = false → active; observed presence and negation = true → inactive. entered-in-error is not used."
 * period -> "Förekomst av implantat(Observation).tid"

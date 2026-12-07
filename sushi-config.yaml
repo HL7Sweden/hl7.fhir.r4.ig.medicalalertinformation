@@ -226,18 +226,18 @@ groups:
       - StructureDefinition/SEAlertInformationFlag
   SubgroupProfiles:
     name: "Profiles for the subgroups of medical alert information"
-    description: "One profile per subgroup of medical alert information, numbered as on the page Mapping from UMI."
+    description: "One profile per subgroup of medical alert information, in the order of the page Mapping from UMI."
     resources:
-      - StructureDefinition/SEAlertInformation-1-OtherMedicalConditionFlag
-      - StructureDefinition/SEAlertInformation-2-TreatmentFlag
-      - StructureDefinition/SEAlertInformation-3-PresenceOfTransplantFlag
-      - StructureDefinition/SEAlertInformation-4-PresenceOfImplantFlag
-      - StructureDefinition/SEAlertInformation-5-PresenceOfInfectiousAgentFlag
-      - StructureDefinition/SEAlertInformation-6-PresenceOfInfectiousDiseaseFlag
-      - StructureDefinition/SEAlertInformation-7-HypersensitivityFlag
-      - StructureDefinition/SEAlertInformation-8-InformationSpecialCareRoutineFlag
-      - StructureDefinition/SEAlertInformation-9-DecisionSpecialCareRoutineFlag
-      - StructureDefinition/SEAlertInformation-10-UncategorizedFlag
+      - StructureDefinition/SEAlertInformationOtherMedicalConditionFlag
+      - StructureDefinition/SEAlertInformationTreatmentFlag
+      - StructureDefinition/SEAlertInformationPresenceOfTransplantFlag
+      - StructureDefinition/SEAlertInformationPresenceOfImplantFlag
+      - StructureDefinition/SEAlertInformationPresenceOfInfectiousAgentFlag
+      - StructureDefinition/SEAlertInformationPresenceOfInfectiousDiseaseFlag
+      - StructureDefinition/SEAlertInformationHypersensitivityFlag
+      - StructureDefinition/SEAlertInformationInformationSpecialCareRoutineFlag
+      - StructureDefinition/SEAlertInformationDecisionSpecialCareRoutineFlag
+      - StructureDefinition/SEAlertInformationUncategorizedFlag
   Extensions:
     name: "Extensions"
     description: "Extensions defined in this guide. The base profile also uses the extensions note (comment), flag-priority and flag-detail from the FHIR extensions package."
@@ -302,11 +302,6 @@ groups:
       - CodeSystem/SEAlertInformationSeverityLevelCS
       - CodeSystem/SEAlertInformationICD10SECS
       - CodeSystem/SEAlertInformationNationalSnomedCS
-  ConceptMaps:
-    name: "Concept maps"
-    description: "Concept maps defined in this guide."
-    resources:
-      - ConceptMap/SEAlertInformationInfectiousAgentSnomedToICD10SE
   Examples:
     name: "Examples"
     description: "Example instances of the profiles."
@@ -314,14 +309,14 @@ groups:
       - Flag/SEAlertInformationFlagExample
       - Flag/SEAlertInformationOtherMedicalConditionFlagExample
       - Flag/SEAlertInformationTreatmentFlagExample
-      - Flag/SEAlertInformation-3-PresenceOfTransplantFlagExample
-      - Flag/SEAlertInformation-4-PresenceOfImplantFlagExample
-      - Flag/SEAlertInformation-5-PresenceOfInfectiousAgentFlagExample
-      - Flag/SEAlertInformation-6-PresenceOfInfectiousDiseaseFlagExample
-      - Flag/SEAlertInformation-7-HypersensitivityFlagExample
-      - Flag/SEAlertInformation-8-InformationSpecialCareRoutineFlagExample
-      - Flag/SEAlertInformation-9-DecisionSpecialCareRoutineFlagExample
-      - Flag/SEAlertInformation-10-UncategorizedFlagExample
+      - Flag/SEAlertInformationPresenceOfTransplantFlagExample
+      - Flag/SEAlertInformationPresenceOfImplantFlagExample
+      - Flag/SEAlertInformationPresenceOfInfectiousAgentFlagExample
+      - Flag/SEAlertInformationPresenceOfInfectiousDiseaseFlagExample
+      - Flag/SEAlertInformationHypersensitivityFlagExample
+      - Flag/SEAlertInformationInformationSpecialCareRoutineFlagExample
+      - Flag/SEAlertInformationDecisionSpecialCareRoutineFlagExample
+      - Flag/SEAlertInformationUncategorizedFlagExample
       - Patient/PatientExample1
 
 instanceOptions:

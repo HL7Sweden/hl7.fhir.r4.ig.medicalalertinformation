@@ -2,18 +2,18 @@ Alias: $SCT = http://snomed.info/sct
 Alias: $ICD = http://hl7.org/fhir/sid/icd-10
 Alias: $ATC = http://www.whocc.no/atc
 
-Profile: SEAlertInformation-2-TreatmentFlag
+Profile: SEAlertInformationTreatmentFlag
 Parent: SEAlertInformationFlag
-Title: "SE AlertInformation 2 Treatment Flag"
-Description: "Interventions intended to prevent ill health or to maintain or improve the individual's state of health. This is documented using the activity class in the reference model. Medical medical alert information about treatment is considered current if there is a documented treatment with the status ongoing, and no later record stating that the treatment is no longer ongoing. The treatments that need to be highlighted are listed in the [value set for treatment](ValueSet-1.2.752.116.3.1.16.1.2.html) and include both drug treatments and other treatments. Drug treatments are given as a selection of ATC codes (1.2.752.116.3.1.16.1.2.2). If SNOMED CT is used, the code 416608005 *drug therapy* is given in the class treatment, while the drug used in the treatment is given in the attribute type in the class active substance, or in the attribute product-id in the class medicinal product.
+Title: "SE AlertInformation Treatment Flag"
+Description: "Interventions intended to prevent ill health or to maintain or improve the individual's state of health. This is documented using the activity class in the reference model. Medical alert information about treatment is considered current if there is a documented treatment with the status ongoing, and no later record stating that the treatment is no longer ongoing. The treatments that need to be highlighted are listed in the [value set for treatment](ValueSet-1.2.752.116.3.1.16.1.2.html) and include both drug treatments and other treatments. Drug treatments are given as a selection of ATC codes (1.2.752.116.3.1.16.1.2.2). If SNOMED CT is used, the code 416608005 *drug therapy* is given in the class treatment, while the drug used in the treatment is given in the attribute type in the class active substance, or in the attribute product-id in the class medicinal product.
 
-[Mapping to UMI](StructureDefinition-SEAlertInformation-2-TreatmentFlag-mappings.html)"
+[Mapping to UMI](StructureDefinition-SEAlertInformationTreatmentFlag-mappings.html)"
 * code from SEAlertInformationTreatmentVS (required)
 * insert AlertInformationCategory(A, A2)
 
 Instance: SEAlertInformationTreatmentFlagExample
-InstanceOf: SEAlertInformation-2-TreatmentFlag
-Title: "Example 2: Treatment"
+InstanceOf: SEAlertInformationTreatmentFlag
+Title: "Example: Treatment"
 Description: "An example of the Swedish profile of the treatment Flag resource."
 * status = #active
 * category[mainGroup] = SEAlertInformationCategoryCS#A
@@ -61,12 +61,13 @@ Description: "Codes for medical alert information about treatment (Uppmärksamhe
 * include codes from valueset SEAlertInformationTreatmentICDVS
 * include codes from valueset SEAlertInformationTreatmentSnomedVS
 
-Mapping:  SEAlertInformation-2-TreatmentFlagToUMI
-Source:   SEAlertInformation-2-TreatmentFlag
+Mapping:  SEAlertInformationTreatmentFlagToUMI
+Source:   SEAlertInformationTreatmentFlag
 Target: "https://www.ehalsomyndigheten.se/verksamhet/ndi/interoperabilitet/uppmarksamhetsinformation/"
 Id:       UMI
 Title:    "UMI"
-Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings common to all medical alert information (subject, category) are given in the profile SE AlertInformation Flag."
+Description: "Mapping from the elements of this profile to the classes and attributes of the information specification for medical alert information (UMI), version 6.1.2. The mappings for subject and category are the same for all medical alert information."
+* insert UMICommonMapping
 * code -> "Behandling(Aktivitet).kod" "A code from the value set Uppmärksamhetsinformation Behandling (1.2.752.116.3.1.16.1.2), or the NPL-id of a medicinal product or the NSL-id of an active substance."
 * status -> "Behandling(Aktivitet).status" "Flag.status is set as follows: ongoing (pågående) → active; completed or cancelled (utförd, avbruten) → inactive. entered-in-error is not used."
 * period -> "Behandling(Aktivitet).tid"
