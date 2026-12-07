@@ -34,8 +34,11 @@ publisher:
 #     version: 1.0.0
 dependencies:
   hl7se.fhir.base: 1.1.0
-  # Extensions from the FHIR extensions package (flag-detail, note) in the version published for R4
-  hl7.fhir.uv.extensions.r4: 5.2.0
+  # Extensions from the FHIR extensions package (note, flag-priority, flag-detail) in the version published for R4
+  hl7.fhir.uv.extensions.r4: 5.4.1
+  # The template (fhir2.base.template#current) sets the parameter path-image-source, which is only in
+  # version 1.3.1 and later of the tools package. Can be removed when the IG Publisher loads 1.3.1 or later itself.
+  hl7.fhir.uv.tools.r4: 1.3.1
 
 # The guide is written in English (without this the IG Publisher validated texts as sv-SE)
 parameters:

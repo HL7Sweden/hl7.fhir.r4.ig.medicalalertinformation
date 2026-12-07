@@ -29,7 +29,7 @@ AI:n mergar aldrig och skapar ingen PR utan att någon har bett om det.
 Gör detta bara när användaren ber om det och anger vilka issues som ska åtgärdas.
 
 1. **Läs kommentarerna** på varje issue innan arbetet börjar. Kommentarer från gruppen går före det som står i issuen. Issues med `discussion` åtgärdas bara när beslutet är fattat: i en kommentar eller av användaren i chatten.
-2. **Skapa en branch från `origin/develop`**, en per PR. Om två PR:er ändrar samma rader, säg det i PR-beskrivningen.
+2. **Skapa en branch från `origin/develop`**, en per PR. Om två PR:er ändrar samma rader, säg det i PR-beskrivningen. Ha alltid `develop` som bas, även när en PR bygger på en annan PR som inte är mergad. En PR med en annan PR:s branch som bas mergas in i den branchen och når inte `develop` om den andra PR:en redan är mergad.
 3. **Gör ändringarna** enligt konventionerna nedan.
 4. **Bygg och testa lokalt** (se *Bygga lokalt*):
    - Bygg `develop` först som baslinje och spara `output/qa.txt`.
@@ -41,8 +41,9 @@ Gör detta bara när användaren ber om det och anger vilka issues som ska åtg�
    - `## Ändringar`, grupperade efter profiler, terminologi och sidor, med issuenummer.
    - `## Test`, med en tabell som jämför SUSHI och IG Publisher (fel och varningar) mellan `develop` och branchen.
    - Öppna punkter som inte ingår.
-   - `Closes #N` för varje issue som åtgärdas helt.
+   - En lista med de issues som åtgärdas helt (`Löser #N`). `Closes #N` stänger inte issues här, eftersom PR:erna mergas till `develop` och repots standardbranch är `master`.
 7. **Mergas inte av AI:n.** PR:en granskas och mergas av gruppen.
+8. **Efter merge:** Hämta `develop` igen och kontrollera att ändringarna kom med. Stäng de issues som PR:en löste, med `completed` som orsak och en kommentar som hänvisar till PR:en. Gör det bara när användaren ber om det.
 
 Saker som upptäcks under arbetet men som inte ingår i PR:en (motsägelser i specen, fel i verktygen, saknade uppgifter) blir nya issues med etiketten `AI`, efter att användaren har bekräftat.
 
