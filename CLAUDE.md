@@ -7,6 +7,13 @@ Den här filen beskriver hur en AI-assistent (t.ex. Claude Code) arbetar i repot
 
 AI:n mergar aldrig och skapar ingen PR utan att någon har bett om det.
 
+## Grenmodell
+
+- **`master`** (standardbranch, motsvarar `main` i guiden *IG Publishing* på Confluence): den senaste stabila och publicerade versionen av IG:n. Releaser görs härifrån.
+- **`develop`:** här integreras pågående ändringar. Grenen är bas för alla feature-brancher och fungerar som miljö för förhandsversioner (CI-bygget på build.fhir.org). Fel rättas normalt genom ordinarie releaser.
+- **Feature-brancher:** skapas från `develop`, en per PR, och mergas tillbaka till `develop` via PR.
+- **Release:** `develop` mergas till `master` via en PR, och publiceringen görs från `master` enligt guiden *IG Publishing*. Det görs av gruppen, inte av AI:n.
+
 ## Steg 1: Från mötesanteckningar och ändringsbegäran till issues
 
 1. **Läs underlaget** (mötesanteckningar, kommentarer från Confluence, mejl o.d.) och lista varje enskild ändring eller fråga.
@@ -41,7 +48,7 @@ Gör detta bara när användaren ber om det och anger vilka issues som ska åtg�
    - `## Ändringar`, grupperade efter profiler, terminologi och sidor, med issuenummer.
    - `## Test`, med en tabell som jämför SUSHI och IG Publisher (fel och varningar) mellan `develop` och branchen.
    - Öppna punkter som inte ingår.
-   - En lista med de issues som åtgärdas helt (`Löser #N`). `Closes #N` stänger inte issues här, eftersom PR:erna mergas till `develop` och repots standardbranch är `master`.
+   - En lista med de issues som åtgärdas helt (`Löser #N`). `Closes #N` i en PR mot `develop` stänger inte issues, eftersom GitHub bara stänger issues när en PR mergas till standardbranchen (`master`).
 7. **Mergas inte av AI:n.** PR:en granskas och mergas av gruppen.
 8. **Efter merge:** Hämta `develop` igen och kontrollera att ändringarna kom med. Stäng de issues som PR:en löste, med `completed` som orsak och en kommentar som hänvisar till PR:en. Gör det bara när användaren ber om det.
 
