@@ -5,7 +5,7 @@ Alias: $ICD10SE = http://hl7.se/fhir/r4/ig/medicalalertinformation/CodeSystem/SE
 CodeSystem: SEAlertInformationICD10SECS
 Id: SEAlertInformationICD10SECS
 Title: "ICD-10-SE (medical alert information)"
-Description: "ICD-10-SE diagnosis and status codes used in this implementation guide, with the same code strings as in the national code list for medical alert information."
+Description: "ICD-10-SE diagnosis and status codes used in this implementation guide, with the same code strings as in the national code list for medical alert information. The codes are part of ICD-10-SE; they are represented in this code system so that the guide can be validated without access to ICD-10-SE. The value sets for the subgroups contain the subsets of these codes that are used for medical alert information."
 * ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete
@@ -90,4 +90,3 @@ Description: "ICD-10-SE diagnosis and status codes used in this implementation g
 * #"Z79.89" "Långtidsanvändning av andra specificerade läkemedel"
 * #"Z92.1" "Långtidsanvändning (och pågående användning) av blodförtunnande medel i den egna sjukhistorien"
 * #"Z99.2" "Beroende av njurdialys"
-* #"A49.9" "Bakteriell infektion, ospecificerad"

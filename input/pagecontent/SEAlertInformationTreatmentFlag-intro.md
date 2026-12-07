@@ -1,0 +1,3 @@
+This profile is used to document and highlight ongoing or previous treatments that are of particular importance for the patient's care and safety. Examples include medication treatments, dialysis, anticoagulant therapy, or other treatments that require special consideration during care interventions.
+
+The purpose is to ensure that important information about the patient's treatments is easily accessible and can be considered in all care situations. The selection of treatments is based on the Swedish eHealth Agency's (E-hälsomyndigheten) information specification for medical alert information and its code list.
