@@ -52,11 +52,11 @@ Saker som upptäcks under arbetet men som inte ingår i PR:en (motsägelser i sp
 - **Källa:** Informationsspecifikationen för uppmärksamhetsinformation, version 6.1.2, och kodverkslistan från E-hälsomyndigheten (inte Socialstyrelsen). Mappningen följer Confluence-sidan *Mappning UMI informationsspecifikation och FHIR*.
 - **Profiler:**
   - `SEAlertInformationFlag` är basprofilen och innehåller allt som är gemensamt för all uppmärksamhetsinformation.
-  - Profilerna `SEAlertInformation-1-…` till `-10-…` motsvarar varsin undergrupp och lägger bara till det som är specifikt för undergruppen.
-  - Gemensamma regler ska lyftas till basprofilen, och de får inte krocka med något i profil 1–10.
+  - Profilerna för undergrupperna (t.ex. `SEAlertInformationOtherMedicalConditionFlag`) motsvarar varsin undergrupp och lägger bara till det som är specifikt för undergruppen. Profilerna har inga siffror i namn, id eller titel.
+  - Gemensamma regler ska lyftas till basprofilen, och de får inte krocka med något i profilerna för undergrupperna.
 - **Extensions:** korta namn, t.ex. `SeverityLevel` och `VerificationStatus`. Befintliga HL7-extensions används när de finns, från `hl7.fhir.uv.extensions.r4`, med versionen angiven i URL:en (`|<version>`).
 - **Terminologi:** Urval från kodverkslistan har kodverkslistans OID eller SNOMED CT-id som id. Kodverk och urval har olika titlar, eftersom samma titel ger fel i IG Publisher.
-- **Mappning:** Varje profil har en `Mapping` med `Id: UMI`, och sidan *Mapping from UMI* (`input/pagecontent/flags.md`) visar samma mappning. Ändras den ena, ändras den andra.
+- **Mappning:** Varje profil för en undergrupp har en `Mapping` med `Id: UMI`. Raderna för subject och category läggs in med RuleSet `UMICommonMapping`. Basprofilen har ingen egen `Mapping` med samma id, eftersom den krockar med profilernas. Sidan *Mapping from UMI* (`input/pagecontent/flags.md`) visar samma mappning. Ändras den ena, ändras den andra.
 - **Paket-id:** IG:ns paket-id börjar med `hl7se.` med avsikt, se kommentaren i `sushi-config.yaml`.
 
 ## Bygga lokalt
